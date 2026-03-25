@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Hand Particle System</title>
+  <meta name="description" content="Interactive 3D particle system controlled by hand tracking via webcam using Three.js and MediaPipe Hands.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <video id="webcam" autoplay playsinline></video>
+  <canvas id="canvas"></canvas>
+
+  <!-- UI Overlay -->
+  <div id="overlay">
+    <div id="header">
+      <h1>✋ Hand Particle System</h1>
+      <p class="subtitle">Move your hand (or mouse) to control particles</p>
+    </div>
+
+    <div id="status-bar">
+      <span id="status-indicator" class="disconnected"></span>
+      <span id="status-text">Initializing camera…</span>
+    </div>
+
+    <div id="controls">
+      <div class="control-group">
+        <label>Mode</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" data-mode="mirror">Mirror</button>
+          <button class="toggle-btn" data-mode="attract">Attract</button>
+          <button class="toggle-btn" data-mode="repel">Repel</button>
+          <button class="toggle-btn" data-mode="swirl">Swirl</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Particles: <span id="particle-count-label">3000</span></label>
+        <input type="range" id="particle-slider" min="500" max="8000" value="3000" step="500">
+      </div>
+      <div class="control-group">
+        <label>Force Radius: <span id="radius-label">3.0</span></label>
+        <input type="range" id="radius-slider" min="1" max="8" value="3" step="0.5">
+      </div>
+      <div class="control-group">
+        <label>Force Strength: <span id="strength-label">0.04</span></label>
+        <input type="range" id="strength-slider" min="0.01" max="0.15" value="0.04" step="0.01">
+      </div>
+    </div>
+
+    <div id="stats">
+      <span id="fps">0 FPS</span>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <h2>Loading Hand Tracking…</h2>
+      <p>Please allow camera access when prompted</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
